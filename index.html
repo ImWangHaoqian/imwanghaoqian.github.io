@@ -19,19 +19,19 @@
       margin: 0;
       background: #fff;
       color: var(--ink);
-      font: .9375rem/1.42 "Times New Roman", Times, "Songti SC", SimSun, "Noto Serif CJK SC", serif;
+      font: 1rem/1.42 "Times New Roman", Times, "Songti SC", SimSun, "Noto Serif CJK SC", serif;
     }
     h1, h2, h3, h4, h5, p { margin: 0; }
     h1, h2 {
       font-weight: 700;
       line-height: 1.25;
     }
-    h1 { font-size: clamp(1.3rem, 3vw, 1.625rem); }
-    h2 { font-size: 1.25rem; }
+    h1 { font-size: clamp(1.375rem, 3.125vw, 1.6875rem); }
+    h2 { font-size: 1.3125rem; }
     h3, h4, h5 { font-size: 1em; font-weight: 400; overflow-wrap: anywhere; }
     #milestones-list > .timeline-row > .row-copy > h3,
     .timeline-details > summary h3 {
-      font-size: 1rem;
+      font-size: 1.0625rem;
       font-weight: 700;
     }
     a { color: var(--blue); text-underline-offset: .12em; }
@@ -49,7 +49,7 @@
     }
     .avatar { display: block; width: 100%; height: auto; }
     .intro > div { padding-top: .35rem; }
-    nav { margin-top: .5rem; font-size: .875rem; line-height: 1.55; }
+    nav { margin-top: .5rem; font-size: .90625rem; line-height: 1.55; }
     nav a { white-space: nowrap; }
     .nav-divider { padding-inline: .2em; color: var(--muted); }
 
@@ -63,14 +63,14 @@
     .timeline, .research-tree, .research-children { list-style: none; margin: 0; padding: 0; }
     .timeline { margin-top: .4rem; }
     .timeline-row {
-      --marker-center: .875rem;
+      --marker-center: .92rem;
       display: grid;
       grid-template-columns: 7rem .8rem minmax(0, 1fr);
       column-gap: .6rem;
     }
     .timeline-row > :is(.timeline-date, .row-copy) { padding-block: .21rem; }
-    .timeline-date { color: var(--muted); font-size: .8125rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .date-kind { display: block; font-size: .75rem; }
+    .timeline-date { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .date-kind { display: block; font-size: .8125rem; }
     .timeline-track { position: relative; }
     .timeline-track::before, .timeline-track::after {
       content: "";
@@ -121,18 +121,18 @@
       padding-inline-end: .45rem;
       border-inline-end: 1px solid var(--rule);
       color: var(--muted);
-      font-size: .8125rem;
+      font-size: .875rem;
       font-weight: 400;
       white-space: nowrap;
     }
-    .work-number + strong { font-size: 1rem; }
+    .work-number + strong { font-size: 1.0625rem; }
     .timeline-group .timeline-row { grid-template-columns: 5.5rem .7rem minmax(0, 1fr); column-gap: .5rem; }
     .progress-category + .progress-category { margin-top: .55rem; }
-    .progress-category > h4 { font-size: .9375rem; font-weight: 700; }
+    .progress-category > h4 { font-size: 1rem; font-weight: 700; }
     .progress-category > .timeline {
       margin-top: .1rem;
       font-family: var(--record-font);
-      font-size: .875rem;
+      font-size: .9375rem;
     }
     .timeline-group .progress-category .timeline-row { grid-template-columns: 5rem minmax(0, 1fr); }
     .progress-category .timeline-track { display: none; }
@@ -140,7 +140,7 @@
     .progress-category .timeline-row > .row-copy { grid-area: 1 / 2; padding-block: .12rem; }
 
     .row-copy { min-width: 0; overflow-wrap: anywhere; }
-    .note { color: var(--muted); margin-top: .08rem; font-size: .875rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .note { color: var(--muted); margin-top: .08rem; font-size: .9375rem; white-space: pre-wrap; overflow-wrap: anywhere; }
     .empty { color: var(--muted); padding: .55rem 0; }
     .life-events-list {
       max-block-size: min(18.75rem, 55vh);
@@ -149,7 +149,19 @@
       scrollbar-width: thin;
       scrollbar-color: #858585 transparent;
     }
-    .event-icon { font-size: .875em; font-weight: 400; }
+    @media (width > 36rem) {
+      .life-events-list .timeline-row {
+        grid-template-columns: 4.25rem .65rem minmax(0, 1fr);
+        column-gap: .3rem;
+      }
+    }
+    .life-events-list .row-copy > h3 {
+      display: grid;
+      grid-template-columns: 1.25rem minmax(0, 1fr);
+      align-items: baseline;
+      column-gap: .2rem;
+    }
+    .event-icon { font-size: .875em; font-weight: 400; justify-self: center; }
 
     .thesis-roadmap {
       --roadmap-marker: #526780;
@@ -179,7 +191,7 @@
     .thesis-roadmap-stages > li { padding: .2rem .65rem; }
     .thesis-roadmap-stages h3 {
       min-block-size: 2.6em;
-      font-size: .9375rem;
+      font-size: 1rem;
       font-weight: 700;
       line-height: 1.3;
       text-align: center;
@@ -189,7 +201,7 @@
     .thesis-roadmap-note {
       margin-top: .3rem;
       color: var(--roadmap-marker);
-      font-size: .8125rem;
+      font-size: .875rem;
       text-align: center;
       text-wrap: balance;
     }
@@ -197,20 +209,20 @@
       display: none;
       margin: .4rem .65rem 0;
       color: var(--muted);
-      font-size: .8125rem;
+      font-size: .875rem;
       text-align: end;
     }
 
     @media (max-width: 59rem) {
       .thesis-roadmap-swipe { display: block; }
     }
-    @media (width < 60rem) {
+    @media (width < 61rem) {
       .research-scroll-hint { display: block; }
     }
 
     .research-root {
       margin-top: .65rem;
-      font-size: 1.0625rem;
+      font-size: 1.125rem;
       font-weight: 700;
       text-align: center;
     }
@@ -225,7 +237,7 @@
     .research-tree {
       --research-stem: .7rem;
       grid-template-columns: minmax(0, 1fr) 12rem 7.75rem 6rem;
-      min-inline-size: 57rem;
+      min-inline-size: 58rem;
       margin-top: .18rem;
     }
     .research-tree li {
@@ -253,28 +265,28 @@
       font-weight: 700;
       line-height: 1.25;
     }
-    .research-tree h3 { font-size: 1rem; }
-    .research-tree h4 { color: var(--ink); font-size: .9375rem; }
+    .research-tree h3 { font-size: 1.0625rem; }
+    .research-tree h4 { color: var(--ink); font-size: 1rem; }
     .research-children {
       margin-top: .3rem;
       color: var(--muted);
-      font-size: .875rem;
+      font-size: .9375rem;
     }
     .research-restoration {
       grid-template-columns: repeat(2, minmax(0, 3fr)) minmax(0, 2fr);
     }
     .research-methods {
-      grid-template-columns: minmax(0, 1fr) minmax(5.625rem, 1.35fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) minmax(5.875rem, 1.35fr) minmax(0, 1fr);
     }
-    .research-people { display: block; font-size: .8125rem; }
+    .research-people { display: block; font-size: .875rem; }
 
     .publications { margin-top: 1.4rem; }
-    .publication-year { margin-top: .6rem; font-size: .9375rem; font-weight: 700; }
+    .publication-year { margin-top: .6rem; font-size: 1rem; font-weight: 700; }
     .publication-list { list-style: none; margin: .12rem 0 0; padding: 0; }
     .publication-list > li { padding-block: .38rem; break-inside: avoid; }
     .publication-list > li + li { border-block-start: 1px solid #e5e5e5; }
-    .publication-list h4 { font-size: .875rem; font-weight: 700; line-height: 1.35; }
-    .publication-list p { margin-top: .1rem; font-size: .8125rem; line-height: 1.35; overflow-wrap: anywhere; }
+    .publication-list h4 { font-size: .9375rem; font-weight: 700; line-height: 1.35; }
+    .publication-list p { margin-top: .1rem; font-size: .875rem; line-height: 1.35; overflow-wrap: anywhere; }
     .publication-venue { color: var(--muted); }
 
     @media (max-width: 36rem) {
@@ -282,7 +294,8 @@
       .intro { grid-template-columns: 4rem minmax(0, 1fr); gap: .75rem; padding-block: 1.45rem 1.15rem; }
       .intro > div { padding-top: .15rem; }
       nav { margin-top: .4rem; }
-      .timeline-row { --marker-center: .8rem; grid-template-columns: .7rem minmax(0, 1fr); column-gap: .4rem; }
+      .nav-divider { padding-inline: .125em; }
+      .timeline-row { --marker-center: .84rem; grid-template-columns: .7rem minmax(0, 1fr); column-gap: .4rem; }
       .timeline-row > .timeline-date { grid-area: 1 / 2 / 2 / 3; padding: .22rem 0 0; }
       .date-kind { display: inline; margin-left: .55em; }
       .timeline-track { grid-area: 1 / 1 / 3 / 2; }
