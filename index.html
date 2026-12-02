@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="王浩乾的博士课题进度记录">
+  <title>博士课题进度</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #f5f7fa;
+      --paper: #fff;
+      --ink: #19283d;
+      --muted: #556479;
+      --line: #dce3ed;
+      --blue: #224f98;
+      --blue-soft: #eff5ff;
+      --green: #1c6147;
+      --green-soft: #eaf6ef;
+      --red: #a62d3b;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--canvas);
+      font: 1rem/1.6 "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+    }
+    a { color: var(--blue); }
+    button, input, select, textarea { font: inherit; }
+    button, select, input[type="checkbox"] { cursor: pointer; }
+    :focus-visible { outline: 3px solid #2765c5; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.4; }
+    .page-width { width: min(100% - 3rem, 68rem); margin-inline: auto; }
+    .topbar {
+      background: var(--paper);
+      border-top: 3px solid var(--blue);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar .page-width { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
+    .brand { color: var(--ink); font-weight: 750; text-decoration: none; }
+    nav { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .9375rem; }
+    nav a:hover, .text-button:hover { text-decoration: underline; text-underline-offset: .2em; }
+    main { padding-block: 2rem 1rem; }
+    .overview {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(15rem, 26%);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+      overflow: hidden;
+    }
+    .project { padding: 2rem; }
+    .author { color: var(--blue); font-size: .9375rem; font-weight: 700; margin-bottom: .625rem; }
+    h1 { font-size: clamp(1.55rem, 3.15vw, 2.2rem); font-weight: 750; letter-spacing: .015em; max-width: 23em; text-wrap: balance; }
+    .progress-summary {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 1.5rem 1.65rem;
+      background: var(--blue-soft);
+      border-inline-start: 1px solid #d9e6fa;
+    }
+    .progress-summary p { color: var(--blue); font-size: .875rem; font-weight: 650; }
+    .progress-number {
+      display: flex;
+      gap: .45rem;
+      align-items: baseline;
+      margin: .05rem 0 .65rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-number strong { font-size: 2.25rem; line-height: 1.25; color: var(--ink); }
+    progress { width: 100%; height: .5rem; border: 0; border-radius: 1rem; overflow: hidden; background: #d6e3f7; }
+    progress::-webkit-progress-bar { background: #d6e3f7; }
+    progress::-webkit-progress-value { background: var(--blue); border-radius: 1rem; }
+    progress::-moz-progress-bar { background: var(--blue); border-radius: 1rem; }
+    .work { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 1.25rem; margin-block: 1.25rem; align-items: start; }
+    .panel { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: .75rem; }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      min-height: 4.3rem;
+      padding: .8rem 1.35rem;
+      border-bottom: 1px solid var(--line);
+    }
+    h2 { font-size: 1.2rem; }
+    h3 { font-size: 1rem; font-weight: 700; overflow-wrap: anywhere; }
+    .button {
+      border: 1px solid #ccd8ea;
+      border-radius: .42rem;
+      padding: .4rem .75rem;
+      background: var(--paper);
+      color: var(--blue);
+      font-size: .875rem;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .button:hover { background: var(--blue-soft); }
+    .primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .primary:hover { background: #183d78; }
+    .text-button {
+      background: none;
+      border: 0;
+      padding: .3rem .1rem;
+      color: var(--blue);
+      font-size: .875rem;
+      white-space: nowrap;
+    }
+    .text-button.danger { color: var(--red); margin-right: auto; }
+    .rows { list-style: none; margin: 0; padding: 0 1.35rem; }
+    .row { display: flex; align-items: flex-start; gap: .75rem; padding: .8rem 0; }
+    .row + .row { border-top: 1px solid var(--line); }
+    .row-copy { flex: 1; min-width: 0; align-self: center; overflow-wrap: anywhere; }
+    .row time { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
+    .note { color: var(--muted); margin-top: .25rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; }
+    .status {
+      appearance: none;
+      padding: .2rem 1.4rem .2rem .5rem;
+      border: 1px solid transparent;
+      border-radius: .375rem;
+      color: #435369;
+      background: #edf1f6;
+      font-size: .875rem;
+      background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+        linear-gradient(135deg, currentColor 50%, transparent 50%);
+      background-position: calc(100% - .625rem) 54%, calc(100% - .375rem) 54%;
+      background-size: .25rem .25rem;
+      background-repeat: no-repeat;
+    }
+    .status:hover { border-color: currentColor; }
+    .status[data-value="doing"] { color: var(--blue); background-color: var(--blue-soft); }
+    .status[data-value="done"] { color: var(--green); background-color: var(--green-soft); }
+    .task-label { display: flex; align-items: flex-start; gap: .6rem; cursor: pointer; }
+    input[type="checkbox"] { width: 1.05rem; height: 1.05rem; margin: .27rem 0 0; flex: none; accent-color: var(--blue); }
+    .task-label input:checked + span { color: var(--muted); text-decoration: line-through; }
+    .empty { color: var(--muted); padding: 1.15rem 1.35rem; }
+    .log-row { gap: .5rem 1.5rem; }
+    .log-row > time { flex: none; min-width: 5.6rem; line-height: 1.6; }
+    footer { display: flex; justify-content: space-between; align-items: center; gap: .5rem 1rem; padding-block: .3rem 1.5rem; }
+    #storage-message { color: var(--muted); font-size: .875rem; }
+    #storage-message[data-error="true"] { color: var(--red); }
+    .backup-actions { display: flex; gap: 1rem; }
+    dialog {
+      width: min(32rem, 100% - 2rem);
+      max-height: calc(100dvh - 2rem);
+      padding: 1.4rem;
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+      color: var(--ink);
+      background: var(--paper);
+      box-shadow: 0 1rem 3rem #17294024;
+    }
+    dialog::backdrop { background: #17294070; }
+    #editor-form { display: grid; gap: .85rem; }
+    .field { display: grid; gap: .24rem; font-size: .9375rem; }
+    .field input, .field textarea, .field select {
+      min-width: 0;
+      width: 100%;
+      padding: .45rem .55rem;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid #aebbd0;
+      border-radius: .35rem;
+    }
+    .field textarea { resize: vertical; }
+    .form-actions { display: flex; align-items: center; justify-content: flex-end; gap: .65rem; padding-top: .25rem; }
+    @media (max-width: 48rem) {
+      .page-width { width: calc(100% - 2rem); }
+      .work { grid-template-columns: 1fr; gap: 1rem; margin-block: 1rem; }
+      main { padding-top: 1rem; }
+    }
+    @media (max-width: 34rem) {
+      .topbar .page-width { align-items: flex-start; flex-direction: column; gap: .35rem; padding-block: .65rem; }
+      nav { gap: .8rem; }
+      .overview { grid-template-columns: 1fr; }
+      .project { padding: 1.25rem; }
+      .progress-summary { border-inline-start: 0; border-top: 1px solid #d9e6fa; padding: .85rem 1.25rem 1rem; }
+      .progress-number strong { font-size: 1.75rem; }
+      .panel-head, .empty { padding-inline: .85rem; }
+      .rows { padding-inline: .85rem; }
+      .log-row { flex-wrap: wrap; }
+      .log-row > time { width: 100%; }
+      footer { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="topbar">
+    <div class="page-width">
+      <a class="brand" href="#top">博士课题进度</a>
+      <nav aria-label="页面导航">
+        <a href="#milestones">里程碑</a>
+        <a href="#tasks">待办</a>
+        <a href="#journal">研究日志</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-width">
+    <section class="overview" aria-labelledby="project-title">
+      <div class="project">
+        <p class="author">王浩乾</p>
+        <h1 id="project-title">激光对典型高光谱成像系统干扰效果的智能评估方法研究</h1>
+      </div>
+      <div class="progress-summary" aria-live="polite">
+        <p id="progress-label">已完成里程碑</p>
+        <div class="progress-number"><strong id="done-count">0</strong><span id="total-count">/ 5</span></div>
+        <progress id="progress-bar" aria-labelledby="progress-label" value="0" max="5">0 / 5</progress>
+      </div>
+    </section>
+
+    <div class="work">
+      <section class="panel" id="milestones" aria-labelledby="milestones-title">
+        <div class="panel-head">
+          <h2 id="milestones-title">里程碑</h2>
+          <button class="button" type="button" data-add="milestones">添加里程碑</button>
+        </div>
+        <ul class="rows" id="milestones-list"></ul>
+        <p class="empty" id="milestones-empty" hidden>添加一个想跟踪的研究阶段。</p>
+      </section>
+
+      <section class="panel" id="tasks" aria-labelledby="tasks-title">
+        <div class="panel-head">
+          <h2 id="tasks-title">待办</h2>
+          <button class="button" type="button" data-add="tasks">添加待办</button>
+        </div>
+        <ul class="rows" id="tasks-list"></ul>
+        <p class="empty" id="tasks-empty">添加一项近期要做的事。</p>
+      </section>
+    </div>
+
+    <section class="panel" id="journal" aria-labelledby="journal-title">
+      <div class="panel-head">
+        <h2 id="journal-title">研究日志</h2>
+        <button class="button" type="button" data-add="journal">写日志</button>
+      </div>
+      <ul class="rows" id="journal-list"></ul>
+      <p class="empty" id="journal-empty">记下阶段成果、遇到的问题或下一步。</p>
+    </section>
+    <noscript><p class="empty">启用 JavaScript 后即可编辑和保存进度。</p></noscript>
+  </main>
+
+  <footer class="page-width">
+    <p id="storage-message" role="status">记录保存在当前浏览器</p>
+    <div class="backup-actions">
+      <button class="text-button" type="button" id="import-backup">导入备份</button>
+      <button class="text-button" type="button" id="export-backup">导出备份</button>
+      <input type="file" id="backup-file" accept=".json,application/json" hidden>
+    </div>
+  </footer>
+
+  <dialog id="editor" aria-labelledby="editor-heading">
+    <form id="editor-form">
+      <h2 id="editor-heading"></h2>
+      <label class="field">标题
+        <input id="entry-title" maxlength="100" required autofocus>
+      </label>
+      <label class="field" id="date-field"><span id="date-label"></span>
+        <input id="entry-date" type="date" min="1900-01-01" max="9999-12-31">
+      </label>
+      <label class="field" id="note-field"><span id="note-label"></span>
+        <textarea id="entry-note" rows="4" maxlength="4000"></textarea>
+      </label>
+      <div class="form-actions">
+        <button class="text-button danger" type="button" id="delete-entry" hidden>删除</button>
+        <button class="button" type="button" id="cancel-edit">取消</button>
+        <button class="button primary" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    "use strict";
+
+    const storageKey = "doctoral-progress-wanghaoqian-v1";
+    const labels = { milestones: "里程碑", tasks: "待办", journal: "日志" };
+    const statuses = { unset: "待更新", todo: "待开始", doing: "进行中", done: "已完成" };
+    const defaultMilestones = [
+      "开题与方案确认", "文献梳理与指标设计", "方法设计与验证", "结果整理与分析", "论文撰写与修改"
+    ];
+    const byId = (id) => document.getElementById(id);
+    const editor = byId("editor");
+    const form = byId("editor-form");
+    const titleInput = byId("entry-title");
+    const dateInput = byId("entry-date");
+    const noteInput = byId("entry-note");
+    const deleteButton = byId("delete-entry");
+    const fileInput = byId("backup-file");
+    let editing = null;
+    let state = loadState();
+
+    function initialState() {
+      return {
+        version: 1,
+        milestones: defaultMilestones.map((title, index) => ({
+          id: "stage-" + index, title, status: "unset", date: "", note: ""
+        })),
+        tasks: [],
+        journal: []
+      };
+    }
+
+    function report(message, error = false) {
+      const output = byId("storage-message");
+      output.textContent = message;
+      output.dataset.error = error;
+    }
+
+    function validDate(value) {
+      if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value < "1900-01-01") return false;
+      const date = new Date(value + "T00:00:00Z");
+      return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+    }
+
+    function validState(value) {
+      if (!value || value.version !== 1) return false;
+      return Object.keys(labels).every((kind) => {
+        const entries = value[kind];
+        if (!Array.isArray(entries)) return false;
+        const ids = new Set();
+        return entries.every((entry) => {
+          if (!entry || typeof entry.id !== "string" || !entry.id || ids.has(entry.id)) return false;
+          if (typeof entry.title !== "string" || !entry.title.trim() || entry.title.length > 100) return false;
+          ids.add(entry.id);
+          if (kind === "tasks") return typeof entry.done === "boolean";
+          if (typeof entry.note !== "string" || entry.note.length > 4000) return false;
+          if (kind === "journal") return validDate(entry.date) && Boolean(entry.note.trim());
+          return typeof entry.status === "string" && Object.hasOwn(statuses, entry.status) &&
+            (entry.date === "" || validDate(entry.date));
+        });
+      });
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(storageKey);
+        if (saved === null) return initialState();
+        const parsed = JSON.parse(saved);
+        if (validState(parsed)) return parsed;
+        report("无法读取已保存的记录，可导入有效的备份。", true);
+      } catch {
+        report("无法读取浏览器存储，请留意备份。", true);
+      }
+      return initialState();
+    }
+
+    function save(message = "记录已保存在当前浏览器") {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(state));
+        report(message);
+      } catch {
+        report("浏览器保存失败，请在关闭页面前导出备份。", true);
+      }
+      render();
+    }
+
+    function element(tag, className, value) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (value !== undefined) node.textContent = value;
+      return node;
+    }
+
+    function dateElement(date, prefix = "") {
+      const time = element("time", "", prefix + date);
+      time.dateTime = date;
+      return time;
+    }
+
+    function editButton(kind, entry) {
+      const button = element("button", "text-button", "编辑");
+      button.type = "button";
+      button.setAttribute("aria-label", "编辑" + labels[kind] + "：" + entry.title);
+      button.addEventListener("click", () => openEditor(kind, entry.id));
+      return button;
+    }
+
+    function renderMilestone(entry) {
+      const row = element("li", "row");
+      const copy = element("div", "row-copy");
+      copy.append(element("h3", "", entry.title));
+      if (entry.date) copy.append(dateElement(entry.date, "计划日期 "));
+      if (entry.note) copy.append(element("p", "note", entry.note));
+
+      const select = element("select", "status");
+      select.setAttribute("aria-label", entry.title + "的状态");
+      for (const [value, label] of Object.entries(statuses)) {
+        const option = element("option", "", label);
+        option.value = value;
+        select.append(option);
+      }
+      select.value = select.dataset.value = entry.status;
+      select.addEventListener("change", () => {
+        entry.status = select.value;
+        save();
+        byId("milestones-list").children[state.milestones.indexOf(entry)]?.querySelector("select")?.focus();
+      });
+      const actions = element("div", "row-actions");
+      actions.append(select, editButton("milestones", entry));
+      row.append(copy, actions);
+      return row;
+    }
+
+    function renderTask(entry) {
+      const row = element("li", "row");
+      const label = element("label", "row-copy task-label");
+      const check = element("input");
+      check.type = "checkbox";
+      check.checked = entry.done;
+      check.addEventListener("change", () => {
+        entry.done = check.checked;
+        save();
+        Array.from(byId("tasks-list").children)
+          .find((item) => item.dataset.id === entry.id)?.querySelector("input")?.focus();
+      });
+      row.dataset.id = entry.id;
+      label.append(check, element("span", "", entry.title));
+      row.append(label, editButton("tasks", entry));
+      return row;
+    }
+
+    function renderLog(entry) {
+      const row = element("li", "row log-row");
+      const copy = element("div", "row-copy");
+      copy.append(element("h3", "", entry.title), element("p", "note", entry.note));
+      row.append(dateElement(entry.date), copy, editButton("journal", entry));
+      return row;
+    }
+
+    function render() {
+      const milestones = state.milestones;
+      const done = milestones.filter((entry) => entry.status === "done").length;
+      byId("done-count").textContent = done;
+      byId("total-count").textContent = "/ " + milestones.length;
+      byId("progress-bar").max = milestones.length || 1;
+      byId("progress-bar").value = done;
+      byId("progress-bar").textContent = done + " / " + milestones.length;
+
+      const tasks = [...state.tasks].sort((a, b) => Number(a.done) - Number(b.done));
+      const journal = [...state.journal].reverse().sort((a, b) => b.date.localeCompare(a.date));
+      byId("milestones-list").replaceChildren(...milestones.map(renderMilestone));
+      byId("tasks-list").replaceChildren(...tasks.map(renderTask));
+      byId("journal-list").replaceChildren(...journal.map(renderLog));
+      for (const kind of Object.keys(labels)) byId(kind + "-empty").hidden = state[kind].length > 0;
+    }
+
+    function today() {
+      const date = new Date();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return date.getFullYear() + "-" + month + "-" + day;
+    }
+
+    function openEditor(kind, id = null) {
+      const entry = state[kind].find((item) => item.id === id);
+      editing = { kind, id };
+      byId("editor-heading").textContent = (entry ? "编辑" : "添加") + labels[kind];
+      titleInput.value = entry?.title ?? "";
+      titleInput.setCustomValidity("");
+      const isLog = kind === "journal";
+      const hasDetails = kind !== "tasks";
+      byId("date-field").hidden = byId("note-field").hidden = !hasDetails;
+      byId("date-label").textContent = isLog ? "日期" : "计划日期（可选）";
+      byId("note-label").textContent = isLog ? "内容" : "备注（可选）";
+      dateInput.required = noteInput.required = isLog;
+      dateInput.value = entry?.date ?? (isLog ? today() : "");
+      noteInput.value = entry?.note ?? "";
+      noteInput.setCustomValidity("");
+      deleteButton.hidden = !entry;
+      editor.showModal();
+    }
+
+    document.querySelectorAll("[data-add]").forEach((button) => {
+      button.addEventListener("click", () => openEditor(button.dataset.add));
+    });
+
+    titleInput.addEventListener("input", () => titleInput.setCustomValidity(""));
+    noteInput.addEventListener("input", () => noteInput.setCustomValidity(""));
+    byId("cancel-edit").addEventListener("click", () => editor.close());
+    editor.addEventListener("close", () => { editing = null; });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const { kind, id } = editing;
+      const title = titleInput.value.trim();
+      const note = noteInput.value.trim();
+      if (!title) {
+        titleInput.setCustomValidity("请输入标题。");
+        titleInput.reportValidity();
+        return;
+      }
+      if (kind === "journal" && !note) {
+        noteInput.setCustomValidity("请输入日志内容。");
+        noteInput.reportValidity();
+        return;
+      }
+
+      const current = state[kind].find((item) => item.id === id);
+      const entry = { id: id ?? crypto.randomUUID(), title };
+      if (kind === "tasks") {
+        entry.done = current?.done ?? false;
+      } else {
+        entry.date = dateInput.value;
+        entry.note = note;
+        if (kind === "milestones") entry.status = current?.status ?? "todo";
+      }
+      if (current) state[kind][state[kind].indexOf(current)] = entry;
+      else state[kind].push(entry);
+      editor.close();
+      save();
+      document.querySelector('[data-add="' + kind + '"]').focus();
+    });
+
+    deleteButton.addEventListener("click", () => {
+      const { kind, id } = editing;
+      if (!window.confirm("删除这条" + labels[kind] + "？")) return;
+      state[kind] = state[kind].filter((entry) => entry.id !== id);
+      editor.close();
+      save();
+      document.querySelector('[data-add="' + kind + '"]').focus();
+    });
+
+    byId("export-backup").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = element("a");
+      link.href = url;
+      link.download = "博士课题进度-" + today() + ".json";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    byId("import-backup").addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", async () => {
+      const file = fileInput.files[0];
+      fileInput.value = "";
+      if (!file) return;
+      let backup;
+      try {
+        backup = JSON.parse(await file.text());
+        if (!validState(backup)) throw new Error("Unsupported backup");
+      } catch {
+        report("无法导入，请选择此主页导出的 JSON 备份。", true);
+        return;
+      }
+      if (!window.confirm("导入备份会替换当前记录。继续导入？")) return;
+      state = backup;
+      save("已导入备份并保存到当前浏览器");
+    });
+
+    window.addEventListener("storage", (event) => {
+      if (event.key !== storageKey) return;
+      state = loadState();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
