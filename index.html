@@ -32,8 +32,9 @@
     #milestones-list > .timeline-row > .row-copy > h3,
     .timeline-details > summary h3 {
       font-size: 1.0625rem;
-      font-weight: 700;
     }
+    .milestone-title[data-status="done"] { color: var(--ink); font-weight: 700; }
+    .milestone-title:not([data-status="done"]) { color: var(--muted); font-weight: 400; }
     a { color: var(--blue); text-underline-offset: .12em; }
     a:hover { color: #14336a; }
     summary { cursor: pointer; }
@@ -68,9 +69,11 @@
       grid-template-columns: 7rem .8rem minmax(0, 1fr);
       column-gap: .6rem;
     }
-    .timeline-row > :is(.timeline-date, .row-copy) { padding-block: .21rem; }
-    .timeline-date { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .date-kind { display: block; font-size: .8125rem; }
+    .timeline-row > :is(.timeline-date, .row-copy) { padding-block: .3rem; }
+    .timeline-date { justify-self: start; color: #767676; font-size: .875rem; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: center; }
+    .timeline-date[data-status="done"] { color: #000; font-weight: 600; }
+    .timeline-group .milestone-title { font-size: 1.0625rem; }
+    .date-semester { display: block; margin-top: .08rem; font-size: .8125rem; font-weight: 400; text-align: center; }
     .timeline-track { position: relative; }
     .timeline-track::before, .timeline-track::after {
       content: "";
@@ -86,6 +89,9 @@
       border-radius: 50%;
       background: #7a8087;
     }
+    .timeline-row[data-status="done"] > .timeline-track::after { background: #000; }
+    .timeline-row:not([data-status="done"]) > .timeline-track::after { background: #fff; border: 1px solid #767676; }
+    .timeline-row.current-milestone > .timeline-track::after { box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--blue); }
     .timeline-row:first-child > .timeline-track::before { top: var(--marker-center); }
     .timeline-row:last-child > .timeline-track::before { bottom: auto; height: var(--marker-center); }
     .timeline-row:only-child > .timeline-track::before { display: none; }
@@ -127,16 +133,17 @@
     }
     .work-number + strong { font-size: 1.0625rem; }
     .timeline-group .timeline-row { grid-template-columns: 5.5rem .7rem minmax(0, 1fr); column-gap: .5rem; }
+    .timeline-group .timeline-row > :is(.timeline-date, .row-copy) { padding-block: .14rem; }
     .progress-category + .progress-category { margin-top: .55rem; }
     .progress-category > h4 { font-size: 1rem; font-weight: 700; }
     .progress-category > .timeline {
       margin-top: .1rem;
-      font-family: var(--record-font);
-      font-size: .9375rem;
+      font-family: inherit;
+      font-size: 1rem;
     }
     .timeline-group .progress-category .timeline-row { grid-template-columns: 5rem minmax(0, 1fr); }
     .progress-category .timeline-track { display: none; }
-    .progress-category .timeline-row > .timeline-date { grid-area: 1 / 1; padding-block: .12rem; font-size: inherit; }
+    .progress-category .timeline-row > .timeline-date { grid-area: 1 / 1; padding-block: .12rem; font-size: .875rem; }
     .progress-category .timeline-row > .row-copy { grid-area: 1 / 2; padding-block: .12rem; }
 
     .row-copy { min-width: 0; overflow-wrap: anywhere; }
@@ -297,7 +304,6 @@
       .nav-divider { padding-inline: .125em; }
       .timeline-row { --marker-center: .84rem; grid-template-columns: .7rem minmax(0, 1fr); column-gap: .4rem; }
       .timeline-row > .timeline-date { grid-area: 1 / 2 / 2 / 3; padding: .22rem 0 0; }
-      .date-kind { display: inline; margin-left: .55em; }
       .timeline-track { grid-area: 1 / 1 / 3 / 2; }
       .timeline-row > .row-copy { grid-area: 2 / 2 / 3 / 3; padding: 0 0 .25rem; }
       .timeline-group { padding-inline-start: .55rem; }
@@ -681,7 +687,7 @@
 
     const storageKey = "doctoral-progress-wanghaoqian-v1";
     const milestoneStatuses = new Set(["unset", "todo", "doing", "done"]);
-    const timelineRevision = 10;
+    const timelineRevision = 13;
     const proposalMilestoneId = "phd-proposal-2026";
     const datasetMilestoneId = "hyperspectral-dataset-2026";
     const restorationMilestoneId = "restoration-direction";
@@ -698,7 +704,7 @@
       ["汇报", [reportMilestoneId]]
     ];
     const omittedMilestoneIds = new Set([
-      "work1-reproduction-start", "work1-capture-reference", "work1-method-review", "work1-review-revision"
+      "phd-topic-exploration", "work1-reproduction-start", "work1-capture-reference", "work1-method-review", "work1-review-revision"
     ]);
     const placeholderMilestones = [
       "开题与方案确认", "文献梳理与指标设计", "方法设计与验证", "结果整理与分析", "论文撰写与修改"
@@ -709,12 +715,8 @@
         title: "修完学分，完成博资考", note: ""
       },
       {
-        id: "phd-training-2025", startMonth: "2025-08", date: "2025-10", status: "done",
-        title: "集训", note: ""
-      },
-      {
-        id: "phd-topic-exploration", startMonth: "2025-10", date: "2026-02", status: "done",
-        title: "寻找课题方向", note: ""
+        id: "phd-training-2025", startMonth: "2025-08", date: "2026-02", status: "done",
+        title: "集训、寻找课题方向", note: ""
       },
       {
         id: datasetMilestoneId, date: "2026-06", status: "done",
@@ -723,7 +725,7 @@
       },
       {
         id: proposalMilestoneId, startMonth: "2026-02", date: "2026-07", status: "done",
-        title: "开题准备与答辩",
+        title: "开题",
         note: "《激光对典型高光谱成像系统干扰效果的智能评估方法研究》"
       },
       {
@@ -749,6 +751,22 @@
         id: reportMilestoneId, date: "2026-12-01", status: "done",
         parentId: restorationMilestoneId,
         title: "", note: ""
+      },
+      {
+        id: "phd-semester-5", startMonth: "2027-03", date: "2027-08", status: "todo", planned: true,
+        title: "第一次中期考核", note: ""
+      },
+      {
+        id: "phd-semester-6", startMonth: "2027-09", date: "2028-02", status: "todo", planned: true,
+        title: "第二次中期考核", note: ""
+      },
+      {
+        id: "phd-semester-7", startMonth: "2028-03", date: "2028-08", status: "todo", planned: true,
+        title: "最后一次中期考核", note: ""
+      },
+      {
+        id: "phd-semester-8", startMonth: "2028-09", date: "2029-02", status: "todo", planned: true,
+        title: "毕业答辩与学位申请", note: "与中期考核间隔不少于 6 个月"
       }
     ];
     const previousMilestoneText = new Map([
@@ -786,8 +804,8 @@
         if (!updated) return entry;
         if (entry.id !== proposalMilestoneId) {
           const previous = previousMilestoneText.get(entry.id);
-          const useCurrentDate = entry.id === datasetMilestoneId || entry.id === reportMilestoneId;
-          const useCurrentTitle = entry.id === reportMilestoneId || entry.title === previous?.[0] ||
+          const useCurrentDate = entry.id === datasetMilestoneId || entry.id === reportMilestoneId || entry.id === "phd-training-2025";
+          const useCurrentTitle = entry.id === reportMilestoneId || entry.id === "phd-training-2025" || entry.title === previous?.[0] ||
             (entry.id === restorationMilestoneId && entry.title === "工作2 · " + updated.title);
           return {
             ...entry,
@@ -798,7 +816,7 @@
           };
         }
 
-        const defaultTitles = ["博士课题开题材料", "完成博士课题开题"];
+        const defaultTitles = ["博士课题开题材料", "完成博士课题开题", "开题准备与答辩"];
         const defaultNotes = [
           "",
           "开题答辩材料明确了成像建模、数据构建、图像质量与任务级评价，以及系统集成的研究安排。",
@@ -867,21 +885,37 @@
       return time;
     }
 
+    function semesterLabel(date) {
+      const [year, month] = date.split("-").map(Number);
+      const semester = Math.floor(((year - 2025) * 12 + month - 3) / 6) + 1;
+      const names = ["零", "一", "二", "三", "四", "五", "六", "七", "八"];
+      const doctoralYear = Math.floor((semester - 1) / 2) + 1;
+      const term = semester % 2 === 1 ? "上" : "下";
+      return semester > 0 ? `第${names[semester] ?? semester}学期-博${names[doctoralYear] ?? doctoralYear}${term}` : "";
+    }
+
     function renderMilestone(entry, children = [], headingTag = "h3") {
       const row = element("li", "timeline-row");
       row.dataset.id = entry.id;
+      row.dataset.status = entry.status;
+      if (entry.id === restorationMilestoneId) row.classList.add("current-milestone");
       const date = element("div", "timeline-date");
+      date.dataset.status = entry.status;
       if (entry.startMonth) {
         date.append(dateElement(entry.startMonth), "–", dateElement(entry.date.slice(0, 7)));
       } else if (entry.date) {
         date.append(dateElement(entry.date));
       }
-      if (entry.date && entry.planned) date.append(element("span", "date-kind", "计划截止"));
+      if (headingTag === "h3") {
+        const semester = semesterLabel(entry.date);
+        if (semester) date.append(element("span", "date-semester", semester));
+      }
 
       const track = element("span", "timeline-track");
       track.setAttribute("aria-hidden", "true");
       const copy = element("div", "row-copy");
-      const heading = element(headingTag);
+      const heading = element(headingTag, "milestone-title");
+      heading.dataset.status = entry.status;
       const workNumber = workNumbers.get(entry.id);
       if (workNumber) {
         heading.append(element("span", "work-number", workNumber), " ", element("strong", "", entry.title));
@@ -936,7 +970,7 @@
 
     function renderTimeline(milestones) {
       const timeline = milestones.filter((entry) =>
-        !omittedMilestoneIds.has(entry.id) && (!entry.planned || entry.status === "done")
+        !omittedMilestoneIds.has(entry.id)
       ).sort((a, b) => {
         const left = a.startMonth ?? a.date;
         const right = b.startMonth ?? b.date;
