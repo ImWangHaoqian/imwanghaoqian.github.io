@@ -61,6 +61,15 @@
       padding-bottom: .35rem;
       border-bottom: 1px solid var(--rule);
     }
+    #milestones > .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .25rem .75rem;
+    }
+    #phd-day { color: var(--blue); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    #phd-remaining { color: var(--muted); }
     .timeline, .research-tree, .research-children { list-style: none; margin: 0; padding: 0; }
     .timeline { margin-top: .4rem; }
     .timeline-row {
@@ -223,7 +232,7 @@
     @media (max-width: 59rem) {
       .thesis-roadmap-swipe { display: block; }
     }
-    @media (width < 61rem) {
+    @media (width < 65.5rem) {
       .research-scroll-hint { display: block; }
     }
 
@@ -243,8 +252,8 @@
     }
     .research-tree {
       --research-stem: .7rem;
-      grid-template-columns: minmax(0, 1fr) 12rem 7.75rem 6rem;
-      min-inline-size: 58rem;
+      grid-template-columns: minmax(0, 1fr) 14.75rem 8rem 6rem 6rem;
+      min-inline-size: 62.5rem;
       margin-top: .18rem;
     }
     .research-tree li {
@@ -273,19 +282,26 @@
       line-height: 1.25;
     }
     .research-tree h3 { font-size: 1.0625rem; }
-    .research-tree h4 { color: var(--ink); font-size: 1rem; }
+    .research-tree h4 {
+      max-inline-size: 11rem;
+      margin-inline: auto;
+      color: var(--ink);
+      font-size: 1rem;
+    }
     .research-children {
       margin-top: .3rem;
       color: var(--muted);
       font-size: .9375rem;
     }
-    .research-restoration {
-      grid-template-columns: repeat(2, minmax(0, 3fr)) minmax(0, 2fr);
+    .research-restoration { grid-template-columns: 34.5% 44% 21.5%; }
+    .research-restoration .research-children { grid-auto-columns: auto; }
+    .research-restoration .research-children li { overflow-wrap: normal; }
+    .research-people { display: block; font-size: .875rem; font-weight: 400; color: var(--muted); }
+    #point-clouds {
+      scroll-margin-block-start: 7rem;
+      scroll-margin-inline: clamp(0rem, 50vw - 9.5rem, 8rem);
     }
-    .research-methods {
-      grid-template-columns: minmax(0, 1fr) minmax(5.875rem, 1.35fr) minmax(0, 1fr);
-    }
-    .research-people { display: block; font-size: .875rem; }
+    .research-points { grid-template-columns: 28% 38% 34%; }
 
     .publications { margin-top: 1.4rem; }
     .publication-year { margin-top: .6rem; font-size: 1rem; font-weight: 700; }
@@ -316,8 +332,9 @@
       .thesis-roadmap-chart { min-inline-size: 0; }
       .research-tree {
         min-inline-size: 0;
-        grid-template-columns: minmax(0, 6fr) minmax(0, 1.8fr) minmax(0, 1.25fr) minmax(0, 1fr);
+        grid-template-columns: 44% 24% 12% 10% 10%;
       }
+      .research-restoration .research-children li { overflow-wrap: anywhere; }
       .thesis-roadmap-swipe, .research-scroll-hint { display: none; }
     }
   </style>
@@ -341,6 +358,9 @@
     <section id="milestones" aria-labelledby="milestones-title">
       <div class="section-head">
         <h2 id="milestones-title" lang="en">PhD Timeline</h2>
+        <span id="phd-day" lang="en" data-start="2025-03-01" data-end="2029-02-28">
+          <span id="phd-elapsed"></span><span id="phd-remaining"></span>
+        </span>
       </div>
       <ol class="timeline" id="milestones-list" role="list"></ol>
       <noscript><p class="empty">启用 JavaScript 后可查看时间线。</p></noscript>
@@ -378,7 +398,7 @@
       <div class="section-head">
         <h2 id="research-title">Research Interests</h2>
       </div>
-      <p class="research-root" id="research-root">Optics and Image Processing</p>
+      <p class="research-root" id="research-root">Optics, Image Processing and 3D Vision</p>
       <div class="research-viewport" role="group" aria-label="Research directions" tabindex="0">
         <ul class="research-tree" role="list" aria-labelledby="research-root">
           <li>
@@ -394,7 +414,7 @@
               </li>
               <li>
                 <h4>Laser Interference Removal</h4>
-                <ul class="research-children research-methods" role="list">
+                <ul class="research-children" role="list">
                   <li>Data-Driven<span class="research-people">(Ju Liu)</span></li>
                   <li>Computational Imaging</li>
                   <li>Dataset Creation<span class="research-people">(Yuhan Jiang)</span></li>
@@ -407,6 +427,14 @@
                   <li>HSI</li>
                 </ul>
               </li>
+            </ul>
+          </li>
+          <li id="point-clouds">
+            <h3>3D Point Cloud Processing<span class="research-people">(Qi Zhang)</span></h3>
+            <ul class="research-children research-points" role="list">
+              <li><h4>Graph Learning</h4></li>
+              <li><h4>Adversarial Defense</h4></li>
+              <li><h4>Shape Generation</h4></li>
             </ul>
           </li>
           <li>
@@ -440,7 +468,21 @@
       </div>
       <p class="research-scroll-hint">Scroll sideways</p>
 
-      <div class="publications">
+      <div class="publications" id="publications">
+        <h3 class="publication-year">2026</h3>
+        <ul class="publication-list" role="list">
+          <li>
+            <h4><a href="https://doi.org/10.1109/ICME66108.2026.11790600" target="_blank" rel="noopener">Controllable Shape-Guided Point Cloud Generation with Collaborative Diffusion</a></h4>
+            <p class="publication-authors">Qi Zhang, <strong>Haoqian Wang</strong>, Teng Li</p>
+            <p class="publication-venue"><cite>IEEE International Conference on Multimedia and Expo (ICME)</cite>, 2026.</p>
+          </li>
+          <li>
+            <h4><a href="https://doi.org/10.1109/ICASSP55912.2026.11463427" target="_blank" rel="noopener">Defending 3D Point Clouds with Frequency-Guided Diffusion Model</a></h4>
+            <p class="publication-authors">Qi Zhang, <strong>Haoqian Wang</strong>, Teng Li</p>
+            <p class="publication-venue"><cite>IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)</cite>, 2026.</p>
+          </li>
+        </ul>
+
         <h3 class="publication-year">2025</h3>
         <ul class="publication-list" role="list">
           <li>
@@ -452,6 +494,11 @@
             <h4><a href="https://doi.org/10.1117/1.APN.4.5.056014" target="_blank" rel="noopener">GLSaT: a spectral-aware transformer-based network enabling highly efficient and precise inverse design in metasurface optical filters</a></h4>
             <p class="publication-authors">Jiahui Liao, Xucong Bian, Xiang’ai Cheng, Quanjiang Li, Yuting Jiang, Shaozhen Lou, <strong>Haoqian Wang</strong>, Zixiao Hua, Teng Li, Jiangbin Zhang, Zhongjie Xu, Yueqiang Hu, Zhongyang Xing</p>
             <p class="publication-venue"><cite>Advanced Photonics Nexus</cite>, 2025.</p>
+          </li>
+          <li>
+            <h4><a href="https://doi.org/10.1109/ICME59968.2025.11210119" target="_blank" rel="noopener">Geometrically-Inspired Irregular Expansion Techniques for Graph-based Point Cloud Learning</a></h4>
+            <p class="publication-authors">Qi Zhang, <strong>Haoqian Wang</strong>, Yuanxi Peng, Teng Li</p>
+            <p class="publication-venue"><cite>IEEE International Conference on Multimedia and Expo (ICME)</cite>, 2025.</p>
           </li>
           <li>
             <h4><a href="https://patents.google.com/patent/CN120030900B/zh" target="_blank" rel="noopener">Method and Device for Resonant Metasurface Design Based on Improved Spectral Awareness</a></h4>
@@ -678,12 +725,55 @@
             <h3><span class="event-icon" aria-hidden="true">🚴</span> 骑行 38 公里</h3>
           </div>
         </li>
+        <li class="timeline-row">
+          <time class="timeline-date" datetime="2026-12-19">2026.12.19</time>
+          <span class="timeline-track" aria-hidden="true"></span>
+          <div class="row-copy">
+            <h3><span class="event-icon" aria-hidden="true">📖</span> 《自言自语》 · 史铁生</h3>
+          </div>
+        </li>
+        <li class="timeline-row" id="life-2026-12-27">
+          <time class="timeline-date" datetime="2026-12-27">2026.12.27</time>
+          <span class="timeline-track" aria-hidden="true"></span>
+          <div class="row-copy">
+            <h3><span class="event-icon" aria-hidden="true">🏃</span> 跑步 10 公里 · 48:58</h3>
+          </div>
+        </li>
       </ol>
     </section>
   </main>
 
   <script>
     "use strict";
+
+    const phdDay = document.getElementById("phd-day");
+    const startDay = Date.parse(phdDay.dataset.start);
+    const endDay = Date.parse(phdDay.dataset.end);
+    phdDay.title = "Started " + phdDay.dataset.start + " · Target date " + phdDay.dataset.end;
+    let dayTimer;
+
+    function updatePhdDay() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth();
+      const day = now.getDate();
+      // 用本地日历日期计算天数，避免夏令时造成一天的偏差。
+      const today = Date.UTC(year, month, day);
+      const count = (today - startDay) / 86400000 + 1;
+      const remaining = Math.max(0, (endDay - today) / 86400000);
+      document.getElementById("phd-elapsed").textContent = count > 0 ? "Day " + count : "";
+      document.getElementById("phd-remaining").textContent = count > 0 && Number.isFinite(remaining)
+        ? " · " + remaining + (remaining === 1 ? " day left" : " days left")
+        : "";
+
+      const midnight = new Date(year, month, day + 1);
+      clearTimeout(dayTimer);
+      dayTimer = setTimeout(updatePhdDay, midnight - now);
+    }
+
+    updatePhdDay();
+    document.addEventListener("visibilitychange", updatePhdDay);
+    window.addEventListener("pageshow", updatePhdDay);
 
     const storageKey = "doctoral-progress-wanghaoqian-v1";
     const milestoneStatuses = new Set(["unset", "todo", "doing", "done"]);
